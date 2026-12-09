@@ -327,9 +327,11 @@
     const courtIO = new IntersectionObserver(entries => {
       entries.forEach(en => {
         if (en.isIntersecting) { court.classList.remove('court-wait'); court.classList.add('court-play'); courtIO.disconnect(); }
+
       });
     }, { threshold: 0.45 });
     courtIO.observe(court);
+    court.addEventListener('animationend', () => court.classList.add('court-done'));
   }
 
   /* ---------------- Start ---------------- */

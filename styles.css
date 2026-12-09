@@ -279,7 +279,8 @@ textarea.field { resize: vertical; min-height: 96px; }
 .court[data-cat=mixed] .c-box-doubles,
 .court[data-cat=mixed] .c-serve-doubles,
 .court:not([data-cat=u15]) .c-player { opacity: 1; }
-.court-wait .c-serve { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.court-wait .c-serve { stroke-dasharray: 1; stroke-dashoffset: 1; marker-end: none; }
+.court-play:not(.court-done) .c-serve { marker-end: none; }
 .court-play .c-serve { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-in 1.3s var(--ease-out) .15s forwards; }
 
 .legend { list-style: none; padding: 0; margin: 18px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; font-size: 14px; color: var(--ink-2); }
@@ -393,8 +394,12 @@ textarea.field { resize: vertical; min-height: 96px; }
   .p-draw { grid-template-columns: minmax(0, 1fr); }
   .p-slots { grid-auto-rows: auto; }
   .p-lines { display: none; }
-  .p-sun { padding-top: 56px; position: relative; }
-  .p-sun::before { content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 40px; background: rgba(140, 207, 77, .78); box-shadow: 0 0 6px rgba(140, 207, 77, .5); }
+  .p-slots { position: relative; padding-left: 46px; }
+  .p-slots::before { content: ""; position: absolute; left: 16px; top: 44px; bottom: -58px; width: 2px; background: rgba(140, 207, 77, .78); box-shadow: 0 0 6px rgba(140, 207, 77, .5); }
+  .p-slot { position: relative; }
+  .p-slot::before { content: ""; position: absolute; left: -29px; top: 44px; width: 29px; height: 2px; background: rgba(140, 207, 77, .78); box-shadow: 0 0 6px rgba(140, 207, 77, .5); }
+  .p-sun { display: flex; align-items: center; justify-content: flex-start; gap: 18px; text-align: left; padding-top: 58px; }
+  .p-sun-dot { flex: none; }
 }
 @media (max-width: 640px) {
   .panel { padding-block: 72px; }
