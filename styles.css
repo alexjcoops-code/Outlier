@@ -102,6 +102,8 @@ abbr[title] { text-decoration: none; }
 }
 .pill:active { transform: scale(.97); }
 .pill-sm { min-height: 32px; padding: 6px 14px; font-size: 14px; }
+.pill-sm { position: relative; }
+.pill-sm::after { content: ""; position: absolute; inset: -6px -4px; }
 .pill-lg { min-height: 52px; padding: 14px 30px; font-size: 18px; }
 .pill-sun { background: var(--sun); color: var(--forest-950); }
 .pill-sun:hover { background: var(--sun-hi); }
