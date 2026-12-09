@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thrive Badminton Open</title>
+<meta name="claude:search" content="Website for Thrive – Devon and Cornwall, a Plymouth community health and wellbeing group, leading with its badminton tournament at Nuffield Health Derriford. Visitors pick Singles, Mixed, Doubles or U15, see their name light up in a glowing tournament draw, check court rules, and send an entry by email. Styled like a big-tech product launch page: huge headlines, dark forest-green and light panels, pill buttons, leaf-green and amber accents.">
+<meta name="description" content="Thrive – Devon and Cornwall runs health and wellbeing activities for young people and the community. Enter the Thrive Badminton Open at Nuffield Health, Derriford, Plymouth.">
+<meta name="theme-color" content="#061c15">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Ccircle cx='50' cy='22' r='11' fill='%23f6a821'/%3E%3Cpath d='M50 74C30 68 14 46 14 14C36 22 52 44 50 74Z' fill='%232f9e57'/%3E%3Cpath d='M50 74C70 68 86 46 86 14C64 22 48 44 50 74Z' fill='%238ccf4d'/%3E%3Crect x='45' y='70' width='10' height='44' rx='5' fill='%230d3327'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#ffd24a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffd24a" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="mark" viewBox="0 0 100 120">
+      <circle cx="50" cy="22" r="20" fill="url(#sunGlow)"/>
+      <circle cx="50" cy="22" r="10" fill="#f6a821"/>
+      <path d="M50 74C30 68 14 46 14 14C36 22 52 44 50 74Z" fill="#2f9e57"/>
+      <path d="M50 74C70 68 86 46 86 14C64 22 48 44 50 74Z" fill="#8ccf4d"/>
+      <rect x="45" y="70" width="10" height="44" rx="5" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Thrive – Devon and Cornwall, home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="wordmark">thrive</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#formats">Formats</a>
+      <a href="#enter">Enter</a>
+      <a href="#venue">Venue</a>
+      <a href="#about">About</a>
+      <a href="#partners">Partners</a>
+    </nav>
+    <a class="pill pill-sun pill-sm nav-cta" href="#enter">Enter</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">
+      <span class="sr">Menu</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO: the draw -->
+<section class="panel dark hero" aria-labelledby="heroTitle">
+  <div class="wrap hero-in">
+    <h1 id="heroTitle" class="hero-title">Game on.</h1>
+    <p class="hero-sub">The Thrive Badminton Open. Four draws, one hall, Plymouth.</p>
+
+    <fieldset class="seg" data-seg>
+      <legend class="sr">Choose your draw</legend>
+      <label><input type="radio" name="cat-hero" value="singles" checked><span>Singles</span></label>
+      <label><input type="radio" name="cat-hero" value="mixed"><span>Mixed</span></label>
+      <label><input type="radio" name="cat-hero" value="doubles"><span>Doubles</span></label>
+      <label><input type="radio" name="cat-hero" value="u15"><span>U15</span></label>
+    </fieldset>
+
+    <figure class="draw" id="draw">
+      <svg id="drawSvg" role="img" aria-labelledby="drawCap"></svg>
+      <figcaption id="drawCap" class="draw-cap"><span id="drawCapCat">Singles</span> draw. Illustrative: every slot is open.</figcaption>
+    </figure>
+
+    <form class="quick" id="quick" novalidate>
+      <label class="sr" for="quickName">Your name</label>
+      <input class="field field-dark" id="quickName" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="40">
+      <button class="pill pill-sun" type="submit">Enter the draw</button>
+    </form>
+    <p class="hero-fine">Nuffield Health, Derriford Rd, Plymouth PL6 8BG &middot; Date and time <abbr title="to be confirmed">TBC</abbr> &middot; <a href="#formats">How each format plays</a></p>
+  </div>
+</section>
+
+<!-- FORMATS: the court -->
+<section class="panel paper formats" id="formats" aria-labelledby="formatsTitle">
+  <div class="wrap">
+    <h2 id="formatsTitle" class="h2 center">Four ways to play.</h2>
+    <p class="lede center">Same court, different lines. Pick a format to see where the rally lives.</p>
+
+    <fieldset class="seg seg-light" data-seg>
+      <legend class="sr">Show format on court</legend>
+      <label><input type="radio" name="cat-court" value="singles" checked><span>Singles</span></label>
+      <label><input type="radio" name="cat-court" value="mixed"><span>Mixed</span></label>
+      <label><input type="radio" name="cat-court" value="doubles"><span>Doubles</span></label>
+      <label><input type="radio" name="cat-court" value="u15"><span>U15</span></label>
+    </fieldset>
+
+    <figure class="court" id="court" data-cat="singles">
+      <svg viewBox="-60 -60 1460 730" role="img" aria-labelledby="courtCap">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd24a"/></marker>
+        </defs>
+        <rect class="c-mat" x="-60" y="-60" width="1460" height="730" rx="28"/>
+        <rect class="c-floor" x="0" y="0" width="1340" height="610"/>
+        <!-- in-play areas -->
+        <rect class="c-play c-play-singles" x="0" y="46" width="1340" height="518"/>
+        <rect class="c-play c-play-doubles" x="0" y="0" width="1340" height="610"/>
+        <!-- serve target boxes (serve from near-right into far diagonal) -->
+        <rect class="c-box c-box-singles" x="868" y="46" width="472" height="259"/>
+        <rect class="c-box c-box-doubles" x="868" y="0" width="396" height="305"/>
+        <!-- lines: 40 mm wide, drawn to scale in cm -->
+        <g class="c-lines">
+          <rect x="0" y="0" width="1340" height="610"/>
+          <line x1="0" y1="46" x2="1340" y2="46"/>
+          <line x1="0" y1="564" x2="1340" y2="564"/>
+          <line x1="472" y1="0" x2="472" y2="610"/>
+          <line x1="868" y1="0" x2="868" y2="610"/>
+          <line x1="76" y1="0" x2="76" y2="610"/>
+          <line x1="1264" y1="0" x2="1264" y2="610"/>
+          <line x1="0" y1="305" x2="472" y2="305"/>
+          <line x1="868" y1="305" x2="1340" y2="305"/>
+        </g>
+        <line class="c-net" x1="670" y1="-30" x2="670" y2="640"/>
+        <circle class="c-post" cx="670" cy="-30" r="9"/><circle class="c-post" cx="670" cy="640" r="9"/>
+        <path class="c-serve c-serve-singles" d="M380 430 C 600 600, 900 300, 1080 190" marker-end="url(#arrow)"/>
+        <path class="c-serve c-serve-doubles" d="M380 430 C 600 600, 880 300, 1040 170" marker-end="url(#arrow)"/>
+        <circle class="c-player" cx="380" cy="430" r="16"/>
+      </svg>
+      <figcaption id="courtCap" class="sr">Badminton court seen from above, drawn to scale, with the area in play for the selected format highlighted.</figcaption>
+    </figure>
+
+    <ul class="legend" aria-label="Key">
+      <li><span class="sw sw-play"></span>In play during a rally</li>
+      <li><span class="sw sw-box"></span>Where a serve must land</li>
+      <li><span class="sw sw-net"></span>Net</li>
+    </ul>
+
+    <div class="rules" aria-live="polite">
+      <h3 class="h3" id="ruleTitle">Singles</h3>
+      <p id="ruleText">One on one. The court plays long and narrow: inside the singles sidelines, all the way to the back line. Serve diagonally into the opposite box.</p>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Court length</dt><dd>13.4&nbsp;m</dd></div>
+      <div><dt>Width, doubles</dt><dd>6.1&nbsp;m</dd></div>
+      <div><dt>Width, singles</dt><dd>5.18&nbsp;m</dd></div>
+      <div><dt>Net at the posts</dt><dd>1.55&nbsp;m</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ENTER -->
+<section class="panel white enter" id="enter" aria-labelledby="enterTitle">
+  <div class="wrap enter-in">
+    <div class="enter-head">
+      <h2 id="enterTitle" class="h2">Lock in your entry.</h2>
+      <p class="lede">Fill this in and it turns into a ready-to-send email to Thrive. Your place is confirmed when Thrive replies.</p>
+      <p class="enter-note">Date, start time and entry fee are still <abbr title="to be confirmed">TBC</abbr>. Follow <a href="https://www.instagram.com/thrive_devoncornwall/" rel="noopener">@thrive_devoncornwall</a> for the announcement.</p>
+    </div>
+
+    <form class="entry" id="entry" novalidate>
+      <div>
+      <p class="field-label" aria-hidden="true">Draw</p>
+      <fieldset class="seg seg-light" data-seg>
+        <legend class="sr">Draw</legend>
+        <label><input type="radio" name="cat-form" value="singles" checked><span>Singles</span></label>
+        <label><input type="radio" name="cat-form" value="mixed"><span>Mixed</span></label>
+        <label><input type="radio" name="cat-form" value="doubles"><span>Doubles</span></label>
+        <label><input type="radio" name="cat-form" value="u15"><span>U15</span></label>
+      </fieldset>
+      </div>
+
+      <div class="row">
+        <label class="field-label" for="fName">Your name</label>
+        <input class="field" id="fName" name="name" type="text" autocomplete="name" maxlength="40" required>
+        <p class="err" id="fNameErr" hidden>Add your name so Thrive knows who's playing.</p>
+      </div>
+
+      <div class="row" id="partnerRow" hidden>
+        <label class="field-label" for="fPartner">Partner's name</label>
+        <input class="field" id="fPartner" name="partner" type="text" maxlength="40">
+        <p class="hint">No partner yet? Write "looking for a partner" and Thrive can try to pair you up.</p>
+        <p class="err" id="fPartnerErr" hidden>Doubles and Mixed are played in pairs. Add your partner, or write "looking for a partner".</p>
+      </div>
+
+      <div class="row two">
+        <div>
+          <label class="field-label" for="fAge">Age on the day</label>
+          <input class="field" id="fAge" name="age" type="number" inputmode="numeric" min="5" max="99">
+          <p class="err" id="fAgeErr" hidden></p>
+        </div>
+        <div>
+          <label class="field-label" for="fContact">Email or phone</label>
+          <input class="field" id="fContact" name="contact" type="text" autocomplete="email" maxlength="80">
+          <p class="err" id="fContactErr" hidden>Add an email or phone number so Thrive can confirm your place.</p>
+        </div>
+      </div>
+      <p class="hint">Under 18? Add a parent or carer's contact as well.</p>
+
+      <div class="row">
+        <label class="field-label" for="fNotes">Anything else? <span class="opt">Optional</span></label>
+        <textarea class="field" id="fNotes" name="notes" rows="3" maxlength="400" placeholder="Club, level, access needs, who you're bringing"></textarea>
+      </div>
+
+      <button class="pill pill-forest pill-lg" type="submit">Prepare my entry</button>
+    </form>
+
+    <div class="ticket" id="ticket" hidden tabindex="-1" aria-labelledby="ticketTitle">
+      <p class="ticket-k" id="ticketTitle">Your entry is ready to send</p>
+      <pre class="ticket-body" id="ticketBody"></pre>
+      <div class="ticket-actions">
+        <a class="pill pill-sun" id="mailBtn" href="mailto:info@thrivedc.org.uk">Open in email</a>
+        <button class="pill pill-ghost-dark" id="copyBtn" type="button">Copy entry</button>
+      </div>
+      <p class="ticket-fine" id="copyMsg" role="status">Not sent yet. Send it to <strong>info@thrivedc.org.uk</strong>, or paste it in a DM to <strong>@thrive_devoncornwall</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section class="panel dark venue" id="venue" aria-labelledby="venueTitle">
+  <div class="wrap venue-in">
+    <div>
+      <h2 id="venueTitle" class="h2">Nuffield Health, Derriford.</h2>
+      <p class="venue-addr">Derriford Rd, Plymouth <span class="pc">PL6 8BG</span></p>
+      <a class="pill pill-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Nuffield+Health+Derriford+Rd+Plymouth+PL6+8BG" rel="noopener">Get directions</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Date</dt><dd class="tbc">TBC</dd></div>
+      <div><dt>Start time</dt><dd class="tbc">TBC</dd></div>
+      <div><dt>Entry fee</dt><dd class="tbc">TBC</dd></div>
+      <div><dt>Draws</dt><dd>Singles, Mixed, Doubles, U15</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="panel paper about" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap about-in">
+    <svg class="about-mark" aria-hidden="true"><use href="#mark"/></svg>
+    <h2 id="aboutTitle" class="h2 center">Made in Plymouth.<br>For the people in it.</h2>
+    <p class="lede center measure">Thrive – Devon and Cornwall helps young people and the wider community feel better, together. We run health and wellbeing awareness activities, starting with sport, to improve the life chances of everyone we work with.</p>
+    <p class="about-close center">The badminton Open is the first. There's more to come across Devon and Cornwall.</p>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="panel white partners" id="partners" aria-labelledby="partnersTitle">
+  <div class="wrap">
+    <h2 id="partnersTitle" class="h2 center">Back the next one.</h2>
+    <p class="lede center">Thrive grows with the people and places around it. If you can help, we'd love to hear from you.</p>
+    <div class="tiles">
+      <article class="tile t-forest">
+        <h3>Host an event</h3>
+        <p>Got a hall, a court or a pitch? Let's fill it.</p>
+        <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Hosting%20a%20Thrive%20event">Talk about hosting</a>
+      </article>
+      <article class="tile t-sprout">
+        <h3>Bring Thrive to your school</h3>
+        <p>Talk to us about running something active and positive with your students.</p>
+        <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Thrive%20at%20our%20school">Talk about schools</a>
+      </article>
+      <article class="tile t-sun">
+        <h3>Sponsor a tournament</h3>
+        <p>Help cover courts, kit and prizes, and put your name behind something local.</p>
+        <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Sponsoring%20Thrive">Talk about sponsoring</a>
+      </article>
+      <article class="tile t-paper">
+        <h3>Help on the day</h3>
+        <p>Keep score, welcome players, run the draw sheet. Every pair of hands counts.</p>
+        <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Volunteering%20with%20Thrive">Talk about volunteering</a>
+      </article>
+    </div>
+    <p class="partners-mail center">Or write to <strong>info@thrivedc.org.uk</strong></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand brand-foot" href="#top" aria-label="Back to top">
+      <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="wordmark">thrive</span>
+    </a>
+    <div class="foot-cols">
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:info@thrivedc.org.uk">info@thrivedc.org.uk</a></li>
+          <li><a href="https://www.instagram.com/thrive_devoncornwall/" rel="noopener">Instagram @thrive_devoncornwall</a></li>
+          <li><a href="https://thrivedc.org.uk/" rel="noopener">thrivedc.org.uk</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Next up</h3>
+        <ul>
+          <li><a href="#enter">Thrive Badminton Open</a></li>
+          <li>Nuffield Health, Derriford</li>
+          <li>Date TBC</li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-fine">&copy; 2026 Thrive – Devon and Cornwall &middot; Plymouth, UK</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
