@@ -123,8 +123,8 @@
         </g>
         <line class="c-net" x1="670" y1="-30" x2="670" y2="640"/>
         <circle class="c-post" cx="670" cy="-30" r="9"/><circle class="c-post" cx="670" cy="640" r="9"/>
-        <path class="c-serve c-serve-singles" d="M380 430 C 600 600, 900 300, 1080 190" marker-end="url(#arrow)"/>
-        <path class="c-serve c-serve-doubles" d="M380 430 C 600 600, 880 300, 1040 170" marker-end="url(#arrow)"/>
+        <path class="c-serve c-serve-singles" pathLength="1" d="M380 430 C 600 600, 900 300, 1080 190" marker-end="url(#arrow)"/>
+        <path class="c-serve c-serve-doubles" pathLength="1" d="M380 430 C 600 600, 880 300, 1040 170" marker-end="url(#arrow)"/>
         <circle class="c-player" cx="380" cy="430" r="16"/>
       </svg>
       <figcaption id="courtCap" class="sr">Badminton court seen from above, drawn to scale, with the area in play for the selected format highlighted.</figcaption>
@@ -154,7 +154,7 @@
 <section class="panel white enter" id="enter" aria-labelledby="enterTitle">
   <div class="wrap enter-in">
     <div class="enter-head">
-      <h2 id="enterTitle" class="h2">Lock in your entry.</h2>
+      <h2 id="enterTitle" class="h2">Get your entry ready.</h2>
       <p class="lede">Fill this in and it turns into a ready-to-send email to Thrive. Your place is confirmed when Thrive replies.</p>
       <p class="enter-note">Date, start time and entry fee are still <abbr title="to be confirmed">TBC</abbr>. Follow <a href="https://www.instagram.com/thrive_devoncornwall/" rel="noopener">@thrive_devoncornwall</a> for the announcement.</p>
     </div>
@@ -246,31 +246,40 @@
 </section>
 
 <!-- PARTNERS -->
-<section class="panel white partners" id="partners" aria-labelledby="partnersTitle">
+<section class="panel dark partners" id="partners" aria-labelledby="partnersTitle">
   <div class="wrap">
     <h2 id="partnersTitle" class="h2 center">Back the next one.</h2>
-    <p class="lede center">Thrive grows with the people and places around it. If you can help, we'd love to hear from you.</p>
-    <div class="tiles">
-      <article class="tile t-forest">
-        <h3>Host an event</h3>
-        <p>Got a hall, a court or a pitch? Let's fill it.</p>
-        <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Hosting%20a%20Thrive%20event">Talk about hosting</a>
-      </article>
-      <article class="tile t-sprout">
-        <h3>Bring Thrive to your school</h3>
-        <p>Talk to us about running something active and positive with your students.</p>
-        <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Thrive%20at%20our%20school">Talk about schools</a>
-      </article>
-      <article class="tile t-sun">
-        <h3>Sponsor a tournament</h3>
-        <p>Help cover courts, kit and prizes, and put your name behind something local.</p>
-        <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Sponsoring%20Thrive">Talk about sponsoring</a>
-      </article>
-      <article class="tile t-paper">
-        <h3>Help on the day</h3>
-        <p>Keep score, welcome players, run the draw sheet. Every pair of hands counts.</p>
-        <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Volunteering%20with%20Thrive">Talk about volunteering</a>
-      </article>
+    <p class="lede center">Thrive grows with the people and places around it. Take a slot in the next draw.</p>
+    <div class="p-draw">
+      <ul class="p-slots">
+        <li class="p-slot">
+          <h3>Host an event</h3>
+          <p>Got a hall, a court or a pitch? Let's fill it.</p>
+          <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Hosting%20a%20Thrive%20event">Talk about hosting</a>
+        </li>
+        <li class="p-slot">
+          <h3>Bring Thrive to your school</h3>
+          <p>Talk to us about running something active and positive with your students.</p>
+          <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Thrive%20at%20our%20school">Talk about schools</a>
+        </li>
+        <li class="p-slot">
+          <h3>Sponsor a tournament</h3>
+          <p>Help cover courts, kit and prizes, and put your name behind something local.</p>
+          <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Sponsoring%20Thrive">Talk about sponsoring</a>
+        </li>
+        <li class="p-slot">
+          <h3>Help on the day</h3>
+          <p>Keep score, welcome players, run the draw sheet. Every pair of hands counts.</p>
+          <a class="tlink" href="mailto:info@thrivedc.org.uk?subject=Volunteering%20with%20Thrive">Talk about volunteering</a>
+        </li>
+      </ul>
+      <svg class="p-lines" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 50H40V150H0M40 100H70V300M0 250H40V350H0M40 300H70M70 200H100"/>
+      </svg>
+      <div class="p-sun">
+        <div class="p-sun-dot" aria-hidden="true"></div>
+        <div><strong>The next one</strong><span>Devon and Cornwall</span></div>
+      </div>
     </div>
     <p class="partners-mail center">Or write to <strong>info@thrivedc.org.uk</strong></p>
   </div>

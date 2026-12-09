@@ -69,13 +69,10 @@
 
     const defs = el('defs', {}, drawSvg);
     const f = el('filter', { id: 'dGlow', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
-    el('feGaussianBlur', { stdDeviation: '3', result: 'b' }, f);
+    el('feGaussianBlur', { stdDeviation: '4.5', result: 'b' }, f);
     const m = el('feMerge', {}, f);
     el('feMergeNode', { in: 'b' }, m);
     el('feMergeNode', { in: 'SourceGraphic' }, m);
-    const lg = el('linearGradient', { id: 'armL', x1: '0', x2: '1', y1: '0', y2: '0' }, defs);
-    el('stop', { offset: '0', 'stop-color': '#2f9e57' }, lg);
-    el('stop', { offset: '1', 'stop-color': '#8ccf4d' }, lg);
     const rg = el('radialGradient', { id: 'sunHalo' }, defs);
     el('stop', { offset: '0', 'stop-color': '#ffd24a', 'stop-opacity': '.55' }, rg);
     el('stop', { offset: '1', 'stop-color': '#ffd24a', 'stop-opacity': '0' }, rg);
@@ -86,9 +83,9 @@
     const P = (mm, cc) => (vertical ? [cc, mm] : [mm, cc]);
     const slotMain = vertical ? 36 : Math.max(104, Math.min(170, W * 0.15));
     const slotCross = vertical ? Math.min(92, (W - 24) / 4 - 8) : 36;
-    const padM = 4;
-    const crossTop = vertical ? 4 : 22;
-    const crossSpan = Lc - crossTop - (vertical ? 4 : 26);
+    const padM = vertical ? 26 : 4;
+    const crossTop = vertical ? 4 : 30;
+    const crossSpan = Lc - crossTop - (vertical ? 4 : 22);
     const centreM = Lm / 2;
     const centreC = crossTop + crossSpan / 2;
     const slotsC = [0, 1, 2, 3].map(i => crossTop + (i + 0.5) * (crossSpan / 4));
@@ -96,17 +93,31 @@
     const gap = vertical ? 14 : Math.max(16, W * 0.025);
     const xa = r1End + gap;
     const D = centreM - xa;
-    const xq = xa + D * 0.34;
-    const xs = xq + D * 0.3;
+    const xq = xa + D * (vertical ? 0.22 : 0.34);
+    const xs = xq + D * (vertical ? 0.16 : 0.3);
     const sunR = vertical ? 13 : 15;
     const rise = vertical ? 0 : Math.min(H * 0.24, 92);
     const sunC = centreC - rise;
 
     const lines = el('g', { class: 'd-glow' }, drawSvg);
-    const arms = el('g', { class: 'd-glow' }, drawSvg);
+    const leaves = el('g', {}, drawSvg);
+    const route = el('g', { class: 'd-glow' }, drawSvg);
     const slots = el('g', {}, drawSvg);
     const pathD = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
     const line = pts => el('path', { d: pathD(pts), class: 'd-line d-anim', pathLength: '1' }, lines);
+    const entered = state.name.trim().length > 0;
+
+    // A leaf from a to b, bulging w either side of its spine (the shape of the mark's leaves).
+    const leaf = (a, b, w, fill, cls) => {
+      const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len * w, ny = dx / len * w;
+      const mx = a[0] + dx * 0.5, my = a[1] + dy * 0.5;
+      const f = v => v.toFixed(1);
+      return el('path', {
+        d: `M${f(a[0])} ${f(a[1])} Q${f(mx + nx)} ${f(my + ny)} ${f(b[0])} ${f(b[1])} Q${f(mx - nx)} ${f(my - ny)} ${f(a[0])} ${f(a[1])}Z`,
+        fill, class: cls
+      }, leaves);
+    };
 
     [1, -1].forEach(side => {
       const mm = v => (side === 1 ? v : Lm - v);
@@ -120,17 +131,21 @@
       line([P(mm(xq), q1), P(mm(xq), q2)]);
       line([P(mm(xq), centreC), P(mm(xs), centreC)]);
 
-      // the final arm grows toward the sun, like the leaves of the mark
+      // the final: two leaves growing into the sun, like the Thrive mark
       const start = P(mm(xs), centreC);
-      const end = P(mm(centreM - (vertical ? sunR + 6 : 4)), vertical ? centreC : sunC + sunR + 6);
-      const ctrl = vertical
-        ? P(mm(xs + (centreM - xs) * 0.5), centreC - 18)
-        : P(mm(xs + (centreM - xs) * 0.78), centreC + 6);
-      el('path', {
-        d: `M${start[0].toFixed(1)} ${start[1].toFixed(1)} Q${ctrl[0].toFixed(1)} ${ctrl[1].toFixed(1)} ${end[0].toFixed(1)} ${end[1].toFixed(1)}`,
-        class: 'd-arm d-anim', pathLength: '1',
-        stroke: side === 1 ? '#2f9e57' : '#8ccf4d'
-      }, arms);
+      const end = P(mm(centreM - (vertical ? sunR + 4 : 2)), vertical ? centreC : sunC + sunR + 4);
+      const span = Math.hypot(end[0] - start[0], end[1] - start[1]);
+      const bend = vertical ? side * -1 : side;
+      leaf(start, end, Math.min(22, span * (vertical ? 0.24 : 0.2)) * bend, side === 1 ? '#2f9e57' : '#8ccf4d', 'd-leaf');
+
+      // your route through the draw, lit once you have typed a name
+      if (side === 1 && entered) {
+        el('path', {
+          d: pathD([P(mm(r1End), slotsC[0]), P(mm(xa), slotsC[0]), P(mm(xa), q1), P(mm(xq), q1), P(mm(xq), centreC), P(mm(xs), centreC)]),
+          class: 'd-route', pathLength: '1'
+        }, route);
+        leaf(start, end, Math.min(22, span * (vertical ? 0.24 : 0.2)) * bend, 'none', 'd-route-leaf');
+      }
 
       // round-one slots
       slotsC.forEach((cc, i) => {
@@ -149,6 +164,15 @@
         }
         const t = el('text', { x: x.toFixed(1), y: (y + 4.5).toFixed(1), 'text-anchor': 'middle', class: you ? 'd-you-t' : 'd-slot-t' }, slots);
         t.textContent = label;
+        // a shuttlecock resting on your slot
+        if (you) {
+          const sx0 = vertical ? x + w / 2 - 12 : x + w / 2 - 22;
+          const sy0 = y - h / 2 + 1;
+          const g = el('g', { class: 'd-shuttle', transform: `translate(${sx0.toFixed(1)} ${sy0.toFixed(1)}) rotate(24)` }, slots);
+          el('path', { d: 'M-4.5 -7 L4.5 -7 L11 -29 L-11 -29 Z', class: 'sh-skirt' }, g);
+          el('path', { d: 'M0 -7V-29M-2.4 -7L-6 -29M2.4 -7L6 -29M-6.6 -15.5H6.6', class: 'sh-rib' }, g);
+          el('path', { d: 'M-5 -7.5H5V-4A5 5 0 0 1 -5 -4Z', class: 'sh-cork' }, g);
+        }
       });
     });
 
@@ -296,6 +320,17 @@
       msg.innerHTML = 'Copying is blocked here, so the entry is selected. Copy it yourself and send it to <strong>' + EMAIL + '</strong>.';
     }
   });
+
+  /* ---------------- Court: the serve draws in as the court arrives ---------------- */
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    court.classList.add('court-wait');
+    const courtIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { court.classList.remove('court-wait'); court.classList.add('court-play'); courtIO.disconnect(); }
+      });
+    }, { threshold: 0.45 });
+    courtIO.observe(court);
+  }
 
   /* ---------------- Start ---------------- */
   quickName.value = state.name;
